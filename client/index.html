@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WebCraft MP+RPG</title>
+    <style>
+      html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui}
+      #overlay{
+        position:fixed; inset:0; display:grid; place-items:center;
+        background:rgba(0,0,0,.55); color:#fff; z-index:10;
+      }
+      #panel{background:rgba(20,20,20,.85); padding:16px 18px; border-radius:12px; width:min(520px,92vw)}
+      .row{display:flex; gap:10px; align-items:center; margin:10px 0}
+      input{flex:1; padding:10px 12px; border-radius:10px; border:0; outline:none}
+      button{padding:10px 12px; border-radius:10px; border:0; cursor:pointer}
+      #hud{position:fixed; left:12px; top:10px; color:#fff; z-index:5; text-shadow:0 1px 2px #000}
+      #stats{position:fixed; left:12px; top:40px; color:#fff; z-index:5; text-shadow:0 1px 2px #000}
+      #msg{margin-top:8px; opacity:.9}
+      #seedRow{display:none}
+      #shop{
+        position:fixed; inset:0; display:none; place-items:center;
+        background:rgba(0,0,0,.6); z-index:20; color:#fff;
+      }
+      #shopBox{background:rgba(25,25,25,.92); padding:16px 18px; border-radius:12px; width:min(520px,92vw)}
+      #shopText hr{border:0;border-top:1px solid rgba(255,255,255,.15); margin:10px 0}
+      .sub{opacity:.85;font-size:13px}
+    </style>
+  </head>
+  <body>
+    <div id="hud"></div>
+    <div id="stats"></div>
+
+    <div id="overlay">
+      <div id="panel">
+        <div class="row">
+          <input id="name" placeholder="Name" value="Player" />
+        </div>
+        <div class="row">
+          <input id="seed" placeholder="Seed" value="default" />
+          <button id="join">Join</button>
+        </div>
+
+        <div class="row" id="seedRow">
+          <input id="seed2" placeholder="New seed" value="default" />
+          <button id="regen">Regenerate</button>
+        </div>
+
+        <div class="row">
+          <button id="play" style="display:none;">Play</button>
+        </div>
+
+        <div id="msg">Join the server first.</div>
+      </div>
+    </div>
+
+    <div id="shop">
+      <div id="shopBox">
+        <div id="shopText"></div>
+        <div class="row">
+          <button id="buySword">Buy sword upgrade</button>
+          <button id="acceptQuest">Accept quest</button>
+          <button id="claimQuest">Claim reward</button>
+          <button id="closeShop">Close</button>
+        </div>
+      </div>
+    </div>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+    </script>
+    <!-- IMPORTANT: these must match how you serve them -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

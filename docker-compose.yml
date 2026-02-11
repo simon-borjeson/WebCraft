@@ -1,0 +1,11 @@
+services:
+  webcraft:
+    image: webcraft-mp-rpg:dev
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
